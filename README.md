@@ -43,14 +43,14 @@ Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, pric
 | :---: | --- | --- |
 | <img src="https://api.iconify.design/lucide/store.svg?color=%239C2A5B" width="22" alt="" /> | **Shop** | Search, category filters, promo banners and a 2-column product grid |
 | <img src="https://api.iconify.design/lucide/flame.svg?color=%239C2A5B" width="22" alt="" /> | **Trending now** | The six most popular products, ranked by reviews and rating |
-| <img src="https://api.iconify.design/lucide/image.svg?color=%239C2A5B" width="22" alt="" /> | **Product details** | Large photo, rating, ETB price with discount, stock status, quantity and highlights |
+| <img src="https://api.iconify.design/lucide/image.svg?color=%239C2A5B" width="22" alt="" /> | **Product details** | Swipeable photo gallery (3–5 photos) with thumbnails and pinch-to-zoom, rating, ETB price with discount, stock status, quantity and highlights |
 | <img src="https://api.iconify.design/lucide/heart.svg?color=%239C2A5B" width="22" alt="" /> | **Saved** | Heart any product to save it; saved items stay on the device after restarts |
 | <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%239C2A5B" width="22" alt="" /> | **Cart** | Quantity changes, a free-delivery progress bar and a live total |
 | <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%239C2A5B" width="22" alt="" /> | **Checkout** | Name, Ethiopian phone number check (09… / 07…), city, address and rider note |
 | <img src="https://api.iconify.design/lucide/wallet.svg?color=%239C2A5B" width="22" alt="" /> | **Payment options** | Cash on delivery, telebirr or CBE Birr |
 | <img src="https://api.iconify.design/lucide/gift.svg?color=%239C2A5B" width="22" alt="" /> | **Gift wrapping** | Optional wrap with a ribbon and card for ETB 150, plus a gift message of up to 120 characters |
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%239C2A5B" width="22" alt="" /> | **Delivery** | ETB 150 in Addis Ababa, ETB 350 to other cities, free over ETB 10,000 |
-| <img src="https://api.iconify.design/lucide/bell.svg?color=%239C2A5B" width="22" alt="" /> | **Notifications** | Deals, new arrivals and order updates, with an unread badge |
+| <img src="https://api.iconify.design/lucide/bell.svg?color=%239C2A5B" width="22" alt="" /> | **Notifications** | Photo cards for deals, price drops and new arrivals, filter chips, New/Earlier sections, swipe to delete with undo, and an unread badge |
 | <img src="https://api.iconify.design/lucide/receipt.svg?color=%239C2A5B" width="22" alt="" /> | **Orders** | Order history with status, items and totals |
 
 **Cities:** Addis Ababa, Adama, Bahir Dar, Dire Dawa, Gondar, Hawassa, Jimma, Mekelle, Dessie, Harar.

@@ -14,6 +14,7 @@ class Product {
     required this.description,
     required this.details,
     this.oldPrice,
+    this.images = const [],
   });
 
   final int id;
@@ -30,6 +31,12 @@ class Product {
   final String imageUrl;
   final String description;
   final List<String> details;
+
+  /// Extra photos for the gallery (the first one is usually [imageUrl]).
+  final List<String> images;
+
+  /// All photos to show on the detail page, never empty.
+  List<String> get gallery => images.isEmpty ? [imageUrl] : images;
 
   bool get inStock => stock > 0;
   bool get onSale => oldPrice != null && oldPrice! > price;

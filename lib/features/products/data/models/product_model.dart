@@ -15,6 +15,7 @@ class ProductModel extends Product {
     required super.description,
     required super.details,
     super.oldPrice,
+    super.images,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -31,6 +32,7 @@ class ProductModel extends Product {
       imageUrl: json['image'] as String,
       description: json['description'] as String,
       details: (json['details'] as List<dynamic>).cast<String>(),
+      images: (json['images'] as List<dynamic>?)?.cast<String>() ?? const [],
     );
   }
 }

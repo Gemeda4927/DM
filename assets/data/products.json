@@ -10,6 +10,7 @@
     "reviews": 214,
     "stock": 12,
     "image": "https://images.unsplash.com/photo-1785456411888-c2e842552820?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1785456411888-c2e842552820?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1785456390070-9960e3997066?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1785456439444-5132a64f0dd7?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1785456463151-623876d5b7af?w=800&q=80&auto=format&fit=crop"],
     "description": "Soft, full virgin human hair with a natural body wave. It blends easily with relaxed or natural hair and keeps its pattern after washing.",
     "details": ["100% virgin human hair", "3 bundles, 300 g total", "Natural black (1B), can be dyed", "Lasts 12+ months with proper care"]
   },
@@ -24,6 +25,7 @@
     "reviews": 168,
     "stock": 6,
     "image": "https://images.unsplash.com/photo-1634315775834-3e1ac73de6b6?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1634315775834-3e1ac73de6b6?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1663582815412-665909d70e01?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1663582816182-15cf69d87665?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1747398690600-ffe8ecda9df1?w=800&q=80&auto=format&fit=crop"],
     "description": "Pre-plucked HD lace front wig with a natural hairline that melts into every skin tone. Ready to wear, no leave-out needed.",
     "details": ["13x4 HD transparent lace", "180% density", "Adjustable straps and combs", "Free styling at our Bole shop"]
   },
@@ -38,6 +40,7 @@
     "reviews": 97,
     "stock": 9,
     "image": "https://images.unsplash.com/photo-1663582816182-15cf69d87665?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1663582816182-15cf69d87665?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1664293282001-0363011a3cc9?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1783512785019-8bcb76a68d5a?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1663582815412-665909d70e01?w=800&q=80&auto=format&fit=crop"],
     "description": "A bouncy, defined curly bob for an effortless everyday look. Lightweight and breathable for Addis afternoons.",
     "details": ["Human hair blend", "Glueless cap with elastic band", "150% density", "Medium cap fits most"]
   },
@@ -52,6 +55,7 @@
     "reviews": 121,
     "stock": 15,
     "image": "https://images.unsplash.com/photo-1766026106523-7902a574cd78?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1766026106523-7902a574cd78?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1707162740878-087394a935c7?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1632765866070-3fadf25d3d5b?w=800&q=80&auto=format&fit=crop"],
     "description": "Full, voluminous kinky curls that match natural 4A–4C textures for a seamless blend.",
     "details": ["Virgin human hair", "3 bundles, 300 g total", "Matches natural textures", "Tangle-free when moisturised"]
   },
@@ -66,6 +70,7 @@
     "reviews": 532,
     "stock": 80,
     "image": "https://images.unsplash.com/photo-1757866332661-d82bb649dbb8?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1757866332661-d82bb649dbb8?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1757866333063-4960512eee0c?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572955304332-bf714bd49add?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1648010035195-6b0a56e14667?w=800&q=80&auto=format&fit=crop"],
     "description": "Pre-stretched, itch-free braiding hair for knotless braids, twists and traditional shuruba styles.",
     "details": ["3 packs, 26 inch", "Hot-water set, yaki texture", "Itch-free coating", "Colour 1B natural black"]
   },
@@ -80,6 +85,7 @@
     "reviews": 288,
     "stock": 64,
     "image": "https://images.unsplash.com/photo-1757866332729-c04470c57a43?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1757866332729-c04470c57a43?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1648010035195-6b0a56e14667?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1613099084406-4b9140fc780a?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1673470907547-1c0c6a996095?w=800&q=80&auto=format&fit=crop"],
     "description": "Thick jumbo braid hair for bold box braids that last for weeks.",
     "details": ["1 pack, 165 g", "Low-heat synthetic fibre", "Soft and lightweight", "Easy to dip in hot water"]
   },
@@ -94,6 +100,7 @@
     "reviews": 406,
     "stock": 40,
     "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1608571423539-e951b9b3871e?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1747398690600-ffe8ecda9df1?w=800&q=80&auto=format&fit=crop"],
     "description": "Argan oil blended with Ethiopian black seed (tikur azmud) to nourish the scalp, reduce breakage and boost shine.",
     "details": ["Cold-pressed oils", "With Ethiopian black seed", "For scalp, edges and ends", "Glass dropper bottle"]
   },
@@ -108,6 +115,7 @@
     "reviews": 189,
     "stock": 33,
     "image": "https://images.unsplash.com/photo-1556229165-8aa0ceaa93a7?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1556229165-8aa0ceaa93a7?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1747398690600-ffe8ecda9df1?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1783512785019-8bcb76a68d5a?w=800&q=80&auto=format&fit=crop"],
     "description": "A light daily spray that detangles, softens and refreshes natural hair, braids and wigs.",
     "details": ["Aloe vera and coconut", "Safe for braids and wigs", "No heavy build-up", "Fresh, light scent"]
   },
@@ -122,6 +130,7 @@
     "reviews": 143,
     "stock": 18,
     "image": "https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1522336284037-91f7da073525?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&q=80&auto=format&fit=crop"],
     "description": "A salon-grade ionic dryer that dries fast with less frizz. Includes a concentrator and diffuser.",
     "details": ["2200W motor", "3 heat and 2 speed settings", "Cool shot button", "6-month shop warranty"]
   },
@@ -136,6 +145,7 @@
     "reviews": 267,
     "stock": 55,
     "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1522336284037-91f7da073525?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1747398690600-ffe8ecda9df1?w=800&q=80&auto=format&fit=crop"],
     "description": "Flexible bristles glide through wet or dry hair without pulling. Gentle on wigs and extensions.",
     "details": ["Flexible ball-tip bristles", "Cushioned base", "For wet or dry hair", "Safe for extensions"]
   },
@@ -150,6 +160,7 @@
     "reviews": 354,
     "stock": 70,
     "image": "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1626895872564-b691b6877b83?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1758605456769-7f3d0939f623?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214499500-2e34edcaccfe?w=800&q=80&auto=format&fit=crop"],
     "description": "A rich, creamy matte red that flatters deep and medium skin tones and stays put all day.",
     "details": ["Long-wear matte finish", "Enriched with shea butter", "Does not dry the lips", "3.5 g"]
   },
@@ -164,6 +175,7 @@
     "reviews": 198,
     "stock": 25,
     "image": "https://images.unsplash.com/photo-1773372238338-f26460145162?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1773372238338-f26460145162?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1773372238316-5f080152bcf1?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214499500-2e34edcaccfe?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1758605456769-7f3d0939f623?w=800&q=80&auto=format&fit=crop"],
     "description": "Three creamy satin lipsticks in nude, rose and berry, from office days to weddings.",
     "details": ["3 shades x 3.5 g", "Satin finish, long wear", "Flatters deep and medium skin", "Vegan formula"]
   },
@@ -178,6 +190,7 @@
     "reviews": 241,
     "stock": 20,
     "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=800&q=80&auto=format&fit=crop"],
     "description": "Everything you need for a flawless face and eyes, from foundation to fine liner.",
     "details": ["12 soft synthetic brushes", "Face and eye brushes", "Includes travel pouch", "Easy to wash"]
   },
@@ -192,6 +205,7 @@
     "reviews": 176,
     "stock": 30,
     "image": "https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=800&q=80&auto=format&fit=crop"],
     "description": "A silky powder made for rich melanin skin. It controls shine without leaving a grey cast.",
     "details": ["Shades for medium to deep skin", "Oil-control matte finish", "Mirror and puff included", "10 g"]
   },
@@ -206,6 +220,7 @@
     "reviews": 88,
     "stock": 11,
     "image": "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214499500-2e34edcaccfe?w=800&q=80&auto=format&fit=crop"],
     "description": "A curated starter kit with the essentials for a complete look, perfect as a gift.",
     "details": ["Foundation, powder and blush", "Mascara and eyeliner", "Two lip shades", "Gift-ready box"]
   },
@@ -220,6 +235,7 @@
     "reviews": 611,
     "stock": 95,
     "image": "https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1763503839418-2b45c3d7a3c3?w=800&q=80&auto=format&fit=crop"],
     "description": "Unrefined shea butter that deeply moisturises dry skin, hair and edges. One jar, many uses.",
     "details": ["100% pure and unrefined", "For skin, hair and lips", "No added fragrance", "Glass jar"]
   },
@@ -234,6 +250,7 @@
     "reviews": 322,
     "stock": 48,
     "image": "https://images.unsplash.com/photo-1608068811588-3a67006b7489?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1608068811588-3a67006b7489?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1629380108574-40c083555579?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1619451427882-6aaaded0cc61?w=800&q=80&auto=format&fit=crop"],
     "description": "A rich daily lotion that keeps skin soft and glowing through the dry season.",
     "details": ["Cocoa and shea butter", "24-hour moisture", "Non-greasy", "400 ml pump bottle"]
   },
@@ -248,6 +265,7 @@
     "reviews": 207,
     "stock": 27,
     "image": "https://images.unsplash.com/photo-1763503836825-97f5450d155a?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1763503836825-97f5450d155a?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1763503839418-2b45c3d7a3c3?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1763503834047-ac85c4105c0b?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?w=800&q=80&auto=format&fit=crop"],
     "description": "Made with Ethiopian coffee extract and Tigray white honey to brighten dull skin and lock in moisture.",
     "details": ["Ethiopian coffee extract", "Tigray white honey", "For all skin types", "50 ml jar"]
   },
@@ -262,6 +280,7 @@
     "reviews": 134,
     "stock": 60,
     "image": "https://images.unsplash.com/photo-1619451427882-6aaaded0cc61?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1619451427882-6aaaded0cc61?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1629380108574-40c083555579?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1608068811588-3a67006b7489?w=800&q=80&auto=format&fit=crop"],
     "description": "A fast-absorbing hand cream that repairs dry, rough hands without feeling greasy.",
     "details": ["Shea and glycerin", "Absorbs in seconds", "Light coffee scent", "75 ml tube"]
   },
@@ -276,6 +295,7 @@
     "reviews": 152,
     "stock": 22,
     "image": "https://images.unsplash.com/photo-1619607146034-5a05296c8f9a?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1619607146034-5a05296c8f9a?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1763987300719-fd27c51a3227?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1759526997116-c8f4f2431869?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80&auto=format&fit=crop"],
     "description": "Six glossy gel colours for salon-style nails at home that resist chipping for up to two weeks.",
     "details": ["6 x 8 ml bottles", "UV/LED curable", "Chip-resistant shine", "Nudes to bold reds"]
   },
@@ -290,6 +310,7 @@
     "reviews": 112,
     "stock": 14,
     "image": "https://images.unsplash.com/photo-1647507653704-bde7f2d6dbf0?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1647507653704-bde7f2d6dbf0?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1709551264866-4573279d4c3e?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1792656574221-8f1bbb6b8309?w=800&q=80&auto=format&fit=crop"],
     "description": "A warm, long-lasting fragrance of oud, amber and a hint of Ethiopian frankincense (etan).",
     "details": ["Eau de parfum, 100 ml", "Notes: oud, amber, frankincense", "Lasts 8+ hours", "Unisex"]
   },
@@ -304,6 +325,7 @@
     "reviews": 96,
     "stock": 35,
     "image": "https://images.unsplash.com/photo-1792656574221-8f1bbb6b8309?w=800&q=80&auto=format&fit=crop",
+    "images": ["https://images.unsplash.com/photo-1792656574221-8f1bbb6b8309?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1709551264866-4573279d4c3e?w=800&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1647507653704-bde7f2d6dbf0?w=800&q=80&auto=format&fit=crop"],
     "description": "A fresh, light floral mist to layer over lotion or carry in your bag all day.",
     "details": ["150 ml spray", "Jasmine and white musk", "Light everyday scent", "Alcohol-light formula"]
   }

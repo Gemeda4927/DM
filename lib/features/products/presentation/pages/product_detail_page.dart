@@ -5,7 +5,6 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/router/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/currency.dart';
-import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
@@ -13,6 +12,7 @@ import '../../../cart/presentation/widgets/cart_icon_button.dart';
 import '../../../favorites/presentation/widgets/save_button.dart';
 import '../../domain/entities/product.dart';
 import '../controllers/product_detail_controller.dart';
+import '../widgets/product_gallery.dart';
 
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({super.key, required this.productId});
@@ -27,11 +27,24 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   late final ProductDetailController _controller = sl<ProductDetailController>()
     ..load(widget.productId);
   final CartController _cart = sl<CartController>();
+  final PageController _gallery = PageController();
+  final ValueNotifier<int> _imageIndex = ValueNotifier(0);
 
   @override
   void dispose() {
     _controller.dispose();
+    _gallery.dispose();
+    _imageIndex.dispose();
     super.dispose();
+  }
+
+  void _showImage(int i) {
+    _imageIndex.value = i;
+    _gallery.animateToPage(
+      i,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _addToCart(Product product) {
@@ -74,12 +87,21 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         return Scaffold(
           body: CustomScrollView(
             slivers: [
-              _ImageHeader(product: product),
+              _ImageHeader(
+                product: product,
+                controller: _gallery,
+                index: _imageIndex,
+              ),
               SliverToBoxAdapter(
                 child: _Info(
                   product: product,
                   quantity: _controller.quantity,
                   onQuantity: _controller.setQuantity,
+                  thumbnails: GalleryThumbnails(
+                    images: product.gallery,
+                    index: _imageIndex,
+                    onSelected: _showImage,
+                  ),
                 ),
               ),
             ],
@@ -97,9 +119,15 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 }
 
 class _ImageHeader extends StatelessWidget {
-  const _ImageHeader({required this.product});
+  const _ImageHeader({
+    required this.product,
+    required this.controller,
+    required this.index,
+  });
 
   final Product product;
+  final PageController controller;
+  final ValueNotifier<int> index;
 
   @override
   Widget build(BuildContext context) {
@@ -123,9 +151,11 @@ class _ImageHeader extends StatelessWidget {
         ),
       ],
       flexibleSpace: FlexibleSpaceBar(
-        background: Hero(
-          tag: 'product-${product.id}',
-          child: AppNetworkImage(product.imageUrl),
+        background: ProductGallery(
+          images: product.gallery,
+          heroTag: 'product-${product.id}',
+          controller: controller,
+          index: index,
         ),
       ),
     );
@@ -137,21 +167,27 @@ class _Info extends StatelessWidget {
     required this.product,
     required this.quantity,
     required this.onQuantity,
+    required this.thumbnails,
   });
 
   final Product product;
   final int quantity;
   final ValueChanged<int> onQuantity;
+  final Widget thumbnails;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (product.gallery.length > 1) ...[
+            thumbnails,
+            const SizedBox(height: 20),
+          ],
           Row(
             children: [
               Expanded(

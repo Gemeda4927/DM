@@ -1,4 +1,4 @@
-enum NotificationType { order, promo, newArrival, delivery }
+enum NotificationType { order, promo, newArrival, priceDrop, delivery }
 
 class AppNotification {
   const AppNotification({
@@ -9,6 +9,10 @@ class AppNotification {
     required this.createdAt,
     this.isRead = false,
     this.route,
+    this.imageUrl,
+    this.actionLabel,
+    this.oldPrice,
+    this.newPrice,
   });
 
   final String id;
@@ -21,6 +25,16 @@ class AppNotification {
   /// Optional in-app location to open when tapped (e.g. `/product/7`).
   final String? route;
 
+  /// Optional photo shown on the card.
+  final String? imageUrl;
+
+  /// Optional button text, e.g. "Shop now".
+  final String? actionLabel;
+
+  /// For price-drop alerts (ETB).
+  final double? oldPrice;
+  final double? newPrice;
+
   AppNotification copyWith({bool? isRead}) => AppNotification(
     id: id,
     type: type,
@@ -29,5 +43,9 @@ class AppNotification {
     createdAt: createdAt,
     isRead: isRead ?? this.isRead,
     route: route,
+    imageUrl: imageUrl,
+    actionLabel: actionLabel,
+    oldPrice: oldPrice,
+    newPrice: newPrice,
   );
 }

@@ -5,4 +5,5 @@ abstract interface class NotificationRepository {
   Future<void> add(AppNotification notification);
   Future<void> markRead(String id);
   Future<void> markAllRead();
+  Future<void> delete(String id);
 }
