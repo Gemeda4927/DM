@@ -1,40 +1,111 @@
-import 'package:dm/core/error/failures.dart';
 import 'package:dm/core/result/result.dart';
-import 'package:dm/features/posts/domain/entities/post.dart';
-import 'package:dm/features/posts/domain/repositories/post_repository.dart';
-import 'package:dm/features/posts/domain/usecases/get_posts.dart';
-import 'package:dm/features/posts/presentation/controllers/posts_controller.dart';
+import 'package:dm/core/utils/currency.dart';
+import 'package:dm/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:dm/features/orders/domain/entities/delivery.dart';
+import 'package:dm/features/products/domain/entities/product.dart';
+import 'package:dm/features/products/domain/entities/product_category.dart';
+import 'package:dm/features/products/domain/repositories/product_repository.dart';
+import 'package:dm/features/products/domain/usecases/get_products.dart';
+import 'package:dm/features/products/presentation/controllers/products_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _FakeRepo implements PostRepository {
-  _FakeRepo(this.result);
+Product _product(
+  int id, {
+  double price = 1000,
+  ProductCategory category = ProductCategory.hair,
+  String name = 'Wig',
+  int stock = 5,
+}) => Product(
+  id: id,
+  name: name,
+  brand: 'Brand',
+  category: category,
+  price: price,
+  rating: 4.5,
+  reviews: 10,
+  stock: stock,
+  imageUrl: 'https://example.com/$id.jpg',
+  description: '',
+  details: const [],
+);
 
-  final Result<List<Post>> result;
+class _FakeRepo implements ProductRepository {
+  _FakeRepo(this.products);
+
+  final List<Product> products;
 
   @override
-  Future<Result<List<Post>>> getPosts() async => result;
+  Future<Result<List<Product>>> getProducts() async => Ok(products);
 
   @override
-  Future<Result<Post>> getPost(int id) => throw UnimplementedError();
+  Future<Result<Product>> getProduct(int id) async =>
+      Ok(products.firstWhere((p) => p.id == id));
 }
 
 void main() {
-  const post = Post(id: 1, userId: 1, title: 'Hello', body: 'World');
-
-  test('PostsController loads posts on success', () async {
-    final controller = PostsController(GetPosts(_FakeRepo(const Ok([post]))));
-    await controller.load();
-    expect(controller.posts, [post]);
-    expect(controller.error, isNull);
-    expect(controller.isLoading, isFalse);
+  group('formatEtb', () {
+    test('adds thousands separators', () {
+      expect(formatEtb(450), 'ETB 450');
+      expect(formatEtb(15500), 'ETB 15,500');
+      expect(formatEtb(1234567), 'ETB 1,234,567');
+    });
   });
 
-  test('PostsController exposes error on failure', () async {
-    final controller = PostsController(
-      GetPosts(_FakeRepo(const Err(NetworkFailure()))),
-    );
-    await controller.load();
-    expect(controller.posts, isEmpty);
-    expect(controller.error, 'No internet connection');
+  group('CartController', () {
+    test('adds, merges and totals items', () {
+      final cart = CartController();
+      final a = _product(1, price: 650);
+      final b = _product(2, price: 1200);
+
+      cart.add(a);
+      cart.add(a, quantity: 2);
+      cart.add(b);
+
+      expect(cart.count, 4);
+      expect(cart.subtotal, 650 * 3 + 1200);
+    });
+
+    test('never exceeds stock and removes at zero', () {
+      final cart = CartController();
+      final p = _product(1, stock: 2);
+
+      cart.add(p, quantity: 10);
+      expect(cart.quantityOf(p), 2);
+
+      cart.setQuantity(p, 0);
+      expect(cart.isEmpty, isTrue);
+    });
+  });
+
+  group('Delivery', () {
+    test('Addis is cheaper than regions and free over threshold', () {
+      expect(Delivery.feeFor('Addis Ababa', 2000), Delivery.addisFee);
+      expect(Delivery.feeFor('Hawassa', 2000), Delivery.regionalFee);
+      expect(Delivery.feeFor('Hawassa', 12000), 0);
+    });
+  });
+
+  group('ProductsController', () {
+    test('filters by category and search', () async {
+      final controller = ProductsController(
+        GetProducts(
+          _FakeRepo([
+            _product(1, name: 'Lace Wig'),
+            _product(2, name: 'Red Lipstick', category: ProductCategory.makeup),
+            _product(3, name: 'Braid Hair', category: ProductCategory.braids),
+          ]),
+        ),
+      );
+      await controller.load();
+      expect(controller.products, hasLength(3));
+
+      controller.selectCategory(ProductCategory.makeup);
+      expect(controller.products.single.id, 2);
+
+      controller
+        ..selectCategory(null)
+        ..search('wig');
+      expect(controller.products.single.id, 1);
+    });
   });
 }

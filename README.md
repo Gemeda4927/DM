@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="https://api.iconify.design/logos/flutter.svg" width="90" alt="Flutter logo" />
+<img src="https://api.iconify.design/lucide/sparkles.svg?color=%239C2A5B" width="80" alt="DM Beauty" />
 
-# DM
+# DM Beauty
 
-**A Flutter mobile app starter built on Clean Architecture**
+**Hair and cosmetics shopping app for Ethiopia, built with Flutter and Clean Architecture**
 
-Networking with **Dio** · Dependency injection with **get_it** · Navigation with **go_router**
+Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, priced in **Ethiopian Birr (ETB)**
 
 <p>
-  <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,apple,github" alt="Tech icons" />
+  <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,apple" alt="Tech icons" />
 </p>
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=for-the-badge&logo=flutter&logoColor=white)
@@ -20,30 +20,45 @@ Networking with **Dio** · Dependency injection with **get_it** · Navigation wi
 ![Dio](https://img.shields.io/badge/dio-5.11-4B8BBE?style=flat-square)
 ![get_it](https://img.shields.io/badge/get__it-9.3-8E44AD?style=flat-square)
 ![go_router](https://img.shields.io/badge/go__router-18.2-E67E22?style=flat-square)
+![Currency](https://img.shields.io/badge/currency-ETB-9C2A5B?style=flat-square)
 ![Architecture](https://img.shields.io/badge/architecture-clean-2ECC71?style=flat-square)
 
 </div>
 
 ---
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%2302569B" width="24" align="top" alt="" /> Features
+## <img src="https://api.iconify.design/lucide/smartphone.svg?color=%239C2A5B" width="24" align="top" alt="" /> Screenshots
+
+<div align="center">
+  <img src="docs/screenshots/home.png" width="250" alt="Home screen" />
+  &nbsp;
+  <img src="docs/screenshots/product.png" width="250" alt="Product details" />
+  &nbsp;
+  <img src="docs/screenshots/notifications.png" width="250" alt="Notifications" />
+</div>
+
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%239C2A5B" width="24" align="top" alt="" /> Features
 
 | | Feature | Details |
 | :---: | --- | --- |
-| <img src="https://api.iconify.design/lucide/layers.svg?color=%2302569B" width="22" alt="" /> | **Clean Architecture** | Each feature is split into `domain`, `data` and `presentation` layers |
-| <img src="https://api.iconify.design/lucide/globe.svg?color=%2302569B" width="22" alt="" /> | **Dio HTTP client** | Base URL, timeouts, an auth interceptor and debug logging |
-| <img src="https://api.iconify.design/lucide/syringe.svg?color=%2302569B" width="22" alt="" /> | **get_it** | All dependencies are registered in one place |
-| <img src="https://api.iconify.design/lucide/route.svg?color=%2302569B" width="22" alt="" /> | **go_router** | Named routes, path parameters and a "page not found" screen |
-| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%2302569B" width="22" alt="" /> | **Typed error handling** | A `Result<T>` (`Ok` / `Err`) with `Failure` classes, no extra packages |
-| <img src="https://api.iconify.design/lucide/refresh-cw.svg?color=%2302569B" width="22" alt="" /> | **Example feature** | Posts list and detail screens with loading, error, retry and pull-to-refresh |
-| <img src="https://api.iconify.design/lucide/sun-moon.svg?color=%2302569B" width="22" alt="" /> | **Material 3** | Light and dark themes |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%2302569B" width="22" alt="" /> | **Unit tests** | Tests for the presentation logic, using a fake repository |
+| <img src="https://api.iconify.design/lucide/store.svg?color=%239C2A5B" width="22" alt="" /> | **Shop** | Search, category filters, promo banners and a 2-column product grid |
+| <img src="https://api.iconify.design/lucide/flame.svg?color=%239C2A5B" width="22" alt="" /> | **Trending now** | The six most popular products, ranked by reviews and rating |
+| <img src="https://api.iconify.design/lucide/image.svg?color=%239C2A5B" width="22" alt="" /> | **Product details** | Large photo, rating, ETB price with discount, stock status, quantity and highlights |
+| <img src="https://api.iconify.design/lucide/heart.svg?color=%239C2A5B" width="22" alt="" /> | **Saved** | Heart any product to save it; saved items stay on the device after restarts |
+| <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%239C2A5B" width="22" alt="" /> | **Cart** | Quantity changes, a free-delivery progress bar and a live total |
+| <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%239C2A5B" width="22" alt="" /> | **Checkout** | Name, Ethiopian phone number check (09… / 07…), city, address and rider note |
+| <img src="https://api.iconify.design/lucide/wallet.svg?color=%239C2A5B" width="22" alt="" /> | **Payment options** | Cash on delivery, telebirr or CBE Birr |
+| <img src="https://api.iconify.design/lucide/truck.svg?color=%239C2A5B" width="22" alt="" /> | **Delivery** | ETB 150 in Addis Ababa, ETB 350 to other cities, free over ETB 10,000 |
+| <img src="https://api.iconify.design/lucide/bell.svg?color=%239C2A5B" width="22" alt="" /> | **Notifications** | Deals, new arrivals and order updates, with an unread badge |
+| <img src="https://api.iconify.design/lucide/receipt.svg?color=%239C2A5B" width="22" alt="" /> | **Orders** | Order history with status, items and totals |
 
-## <img src="https://api.iconify.design/lucide/blocks.svg?color=%2302569B" width="24" align="top" alt="" /> Architecture
+**Cities:** Addis Ababa, Adama, Bahir Dar, Dire Dawa, Gondar, Hawassa, Jimma, Mekelle, Dessie, Harar.
+
+## <img src="https://api.iconify.design/lucide/blocks.svg?color=%239C2A5B" width="24" align="top" alt="" /> Architecture
 
 ```
 ┌──────────────────────────────────────────────┐
-│  Presentation   pages · controllers           │
+│  Presentation   pages · widgets · controllers │
 └───────────────────────┬──────────────────────┘
                         │ calls
 ┌───────────────────────▼──────────────────────┐
@@ -52,36 +67,38 @@ Networking with **Dio** · Dependency injection with **get_it** · Navigation wi
 └───────────────────────▲──────────────────────┘
                         │ implements
 ┌───────────────────────┴──────────────────────┐
-│  Data           models · data sources (Dio) · │
+│  Data           models · data sources ·       │
 │                 repository implementations    │
 └──────────────────────────────────────────────┘
 ```
 
-The **domain** layer is pure Dart and depends on nothing else. The **data** layer turns network errors into `Failure`s, so the UI only ever receives a `Result`.
+- **get_it** registers every layer in `core/di/injection.dart`.
+- **go_router** uses a `StatefulShellRoute` for the bottom tabs (Shop, Saved, Cart, Orders).
+- **Dio** is set up in `core/network/` for when the backend is ready.
 
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%2302569B" width="24" align="top" alt="" /> Project structure
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%239C2A5B" width="24" align="top" alt="" /> Project structure
 
 ```
 lib/
 ├── core/
-│   ├── di/            # get_it setup (sl)
+│   ├── di/            # get_it setup
 │   ├── error/         # exceptions & failures
-│   ├── network/       # Dio client, interceptors, endpoints
+│   ├── network/       # Dio client & endpoints
 │   ├── result/        # Result<T>: Ok / Err
-│   ├── router/        # GoRouter & route names
-│   └── usecase/       # UseCase base contract
+│   ├── router/        # GoRouter, bottom-nav shell, paths
+│   ├── theme/         # white Material 3 theme & colors
+│   ├── utils/         # ETB currency formatting
+│   └── widgets/       # shared UI pieces
 ├── features/
-│   └── posts/
-│       ├── data/          # models, remote data source, repository impl
-│       ├── domain/        # entities, repository contract, use cases
-│       └── presentation/  # controllers & pages
-├── app.dart           # MaterialApp.router
-└── main.dart          # entry point: sets up DI, then runApp
+│   ├── products/      # catalog, home, trending, details
+│   ├── favorites/     # saved products (shared_preferences)
+│   ├── cart/          # cart state & page
+│   ├── orders/        # checkout, delivery, payment, history
+│   └── notifications/ # in-app notifications
+assets/data/products.json   # product catalog (22 items, ETB prices)
 ```
 
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%2302569B" width="24" align="top" alt="" /> Getting started
-
-**Prerequisites:** Flutter SDK 3.50+ and an Android emulator, iOS simulator or physical device.
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%239C2A5B" width="24" align="top" alt="" /> Getting started
 
 ```bash
 git clone https://github.com/Gemeda4927/DM.git
@@ -90,43 +107,24 @@ flutter pub get
 flutter run
 ```
 
-Run the tests and static analysis:
-
 ```bash
-flutter test
 flutter analyze
+flutter test
 ```
 
-## <img src="https://api.iconify.design/lucide/settings.svg?color=%2302569B" width="24" align="top" alt="" /> Configuration
+## <img src="https://api.iconify.design/lucide/settings.svg?color=%239C2A5B" width="24" align="top" alt="" /> Connecting a backend
 
-Set your API base URL in [`lib/core/network/api_endpoints.dart`](lib/core/network/api_endpoints.dart):
+The catalog comes from `assets/data/products.json`. Orders and notifications are stored in memory for now. To use a real API:
 
-```dart
-static const String baseUrl = 'https://your-api.com';
-```
+1. Set `baseUrl` in `lib/core/network/api_endpoints.dart`.
+2. Add remote data sources that call it with Dio (for example `ProductRemoteDataSource`).
+3. Swap the bindings in `lib/core/di/injection.dart`. The domain and UI layers stay the same.
 
-To add auth tokens, edit `AuthInterceptor` in [`lib/core/network/dio_client.dart`](lib/core/network/dio_client.dart).
+For push notifications, connect Firebase Cloud Messaging and send incoming messages to the notifications data source.
 
-## <img src="https://api.iconify.design/lucide/square-plus.svg?color=%2302569B" width="24" align="top" alt="" /> Adding a new feature
+## <img src="https://api.iconify.design/lucide/camera.svg?color=%239C2A5B" width="24" align="top" alt="" /> Image credits
 
-1. Copy `lib/features/posts` and rename it.
-2. Define the **entity**, **repository interface** and **use cases** in `domain/`.
-3. Implement the **model**, **data source** and **repository** in `data/`.
-4. Build the **controller** and **pages** in `presentation/`.
-5. Register everything in `core/di/injection.dart`.
-6. Add the routes in `core/router/app_router.dart`.
-
-## <img src="https://api.iconify.design/lucide/package.svg?color=%2302569B" width="24" align="top" alt="" /> Tech stack
-
-| Package | Purpose |
-| --- | --- |
-| [dio](https://pub.dev/packages/dio) | HTTP client & interceptors |
-| [get_it](https://pub.dev/packages/get_it) | Dependency injection / service locator |
-| [go_router](https://pub.dev/packages/go_router) | Declarative routing |
-
-## <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%2302569B" width="24" align="top" alt="" /> Contributing
-
-Contributions are welcome. Fork the repo, create a branch, and open a pull request.
+Product and banner photos are from [Unsplash](https://unsplash.com). Both banner photos were taken in Addis Ababa, Ethiopia. Brand names in the catalog are sample data.
 
 <div align="center">
 
