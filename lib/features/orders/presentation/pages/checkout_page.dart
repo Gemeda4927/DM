@@ -12,6 +12,7 @@ import '../../../../core/widgets/summary_row.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../../../notifications/presentation/controllers/notifications_controller.dart';
 import '../../domain/entities/delivery.dart';
+import '../../domain/entities/gift_wrap.dart';
 import '../../domain/entities/order.dart';
 import '../../domain/entities/payment_method.dart';
 import '../controllers/checkout_controller.dart';
@@ -30,6 +31,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   final _phone = TextEditingController();
   final _address = TextEditingController();
   final _note = TextEditingController();
+  final _giftMessage = TextEditingController();
 
   final CartController _cart = sl<CartController>();
   late final CheckoutController _checkout = sl<CheckoutController>();
@@ -39,7 +41,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   @override
   void dispose() {
-    for (final c in [_name, _phone, _address, _note]) {
+    for (final c in [_name, _phone, _address, _note, _giftMessage]) {
       c.dispose();
     }
     _checkout.dispose();
@@ -59,6 +61,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
         note: _note.text.trim().isEmpty ? null : _note.text.trim(),
         paymentMethod: _checkout.paymentMethod,
         deliveryFee: fee,
+        giftWrap: _checkout.giftWrap,
+        giftMessage: _checkout.giftWrap && _giftMessage.text.trim().isNotEmpty
+            ? _giftMessage.text.trim()
+            : null,
       ),
     );
     if (!mounted) return;
@@ -90,6 +96,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
             );
           }
           final fee = Delivery.feeFor(_checkout.city, _cart.subtotal);
+          final total = _cart.subtotal + fee + _checkout.giftWrapFee;
 
           return Form(
             key: _formKey,
@@ -187,6 +194,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 ),
                 const SizedBox(height: 26),
                 const _StepTitle(
+                  icon: Icons.card_giftcard_rounded,
+                  title: 'Gift wrapping',
+                ),
+                _GiftWrapCard(
+                  selected: _checkout.giftWrap,
+                  onChanged: _checkout.setGiftWrap,
+                  messageController: _giftMessage,
+                ),
+                const SizedBox(height: 26),
+                const _StepTitle(
                   icon: Icons.account_balance_wallet_outlined,
                   title: 'Payment method',
                 ),
@@ -238,10 +255,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   label: 'Delivery (${_checkout.city})',
                   value: fee == 0 ? 'Free' : formatEtb(fee),
                 ),
+                if (_checkout.giftWrap) ...[
+                  const SizedBox(height: 6),
+                  SummaryRow(
+                    label: 'Gift wrap',
+                    value: formatEtb(_checkout.giftWrapFee),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 SummaryRow(
                   label: 'Total',
-                  value: formatEtb(_cart.subtotal + fee),
+                  value: formatEtb(total),
                   emphasize: true,
                 ),
                 const SizedBox(height: 24),
@@ -256,9 +280,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                             color: Colors.white,
                           ),
                         )
-                      : Text(
-                          'Place order  ·  ${formatEtb(_cart.subtotal + fee)}',
-                        ),
+                      : Text('Place order  ·  ${formatEtb(total)}'),
                 ),
               ],
             ),
@@ -287,6 +309,114 @@ class _StepTitle extends StatelessWidget {
             title,
             style: Theme.of(context).textTheme.titleSmall
                 ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GiftWrapCard extends StatelessWidget {
+  const _GiftWrapCard({
+    required this.selected,
+    required this.onChanged,
+    required this.messageController,
+  });
+
+  final bool selected;
+  final ValueChanged<bool> onChanged;
+  final TextEditingController messageController;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primarySoft : Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: selected ? AppColors.primary : AppColors.border,
+          width: selected ? 1.6 : 1.2,
+        ),
+      ),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () => onChanged(!selected),
+            borderRadius: BorderRadius.circular(12),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, Color(0xFFC94F86)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.redeem_rounded,
+                    color: Colors.white,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Gift wrap this order  ·  +${formatEtb(GiftWrap.fee)}',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        GiftWrap.description,
+                        style: TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 12,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Switch(
+                  value: selected,
+                  onChanged: onChanged,
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: AppColors.primary,
+                ),
+              ],
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            child: selected
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: TextField(
+                      controller: messageController,
+                      maxLength: GiftWrap.maxMessageLength,
+                      maxLines: 3,
+                      minLines: 2,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: const InputDecoration(
+                        hintText: 'Gift message for the card (optional), e.g. Melkam Lidet!',
+                        fillColor: Colors.white,
+                        prefixIcon: Padding(
+                          padding: EdgeInsets.only(bottom: 22),
+                          child: Icon(Icons.edit_note_rounded),
+                        ),
+                      ),
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
           ),
         ],
       ),

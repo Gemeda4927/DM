@@ -80,6 +80,11 @@ class OrderSuccessPage extends StatelessWidget {
                       _Line('Deliver to', order.request.city),
                       _Line('Estimated', Delivery.etaFor(order.request.city)),
                       _Line('Payment', order.request.paymentMethod.label),
+                      if (order.request.giftWrap)
+                        _Line(
+                          'Gift wrap',
+                          '+${formatEtb(order.request.giftWrapFee)}',
+                        ),
                       const Divider(height: 22),
                       _Line('Total', formatEtb(order.total), bold: true),
                     ],

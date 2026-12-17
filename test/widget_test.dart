@@ -1,7 +1,11 @@
 import 'package:dm/core/result/result.dart';
 import 'package:dm/core/utils/currency.dart';
 import 'package:dm/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:dm/features/cart/domain/entities/cart_item.dart';
 import 'package:dm/features/orders/domain/entities/delivery.dart';
+import 'package:dm/features/orders/domain/entities/gift_wrap.dart';
+import 'package:dm/features/orders/domain/entities/order.dart';
+import 'package:dm/features/orders/domain/entities/payment_method.dart';
 import 'package:dm/features/products/domain/entities/product.dart';
 import 'package:dm/features/products/domain/entities/product_category.dart';
 import 'package:dm/features/products/domain/repositories/product_repository.dart';
@@ -74,6 +78,24 @@ void main() {
 
       cart.setQuantity(p, 0);
       expect(cart.isEmpty, isTrue);
+    });
+  });
+
+  group('Gift wrap', () {
+    OrderRequest request({required bool giftWrap}) => OrderRequest(
+      items: [CartItem(product: _product(1, price: 2000), quantity: 2)],
+      customerName: 'Hana',
+      phone: '0911223344',
+      city: 'Addis Ababa',
+      address: 'Bole',
+      paymentMethod: PaymentMethod.cashOnDelivery,
+      deliveryFee: 150,
+      giftWrap: giftWrap,
+    );
+
+    test('adds the gift wrap fee to the order total', () {
+      expect(request(giftWrap: false).total, 4000 + 150);
+      expect(request(giftWrap: true).total, 4000 + 150 + GiftWrap.fee);
     });
   });
 

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/delivery.dart';
+import '../../domain/entities/gift_wrap.dart';
 import '../../domain/entities/order.dart';
 import '../../domain/entities/payment_method.dart';
 import '../../domain/usecases/place_order.dart';
@@ -12,8 +13,16 @@ class CheckoutController extends ChangeNotifier {
 
   String city = Delivery.defaultCity;
   PaymentMethod paymentMethod = PaymentMethod.cashOnDelivery;
+  bool giftWrap = false;
   bool isSubmitting = false;
   String? error;
+
+  double get giftWrapFee => giftWrap ? GiftWrap.fee : 0;
+
+  void setGiftWrap(bool value) {
+    giftWrap = value;
+    notifyListeners();
+  }
 
   void setCity(String value) {
     city = value;

@@ -1,4 +1,5 @@
 import '../../../cart/domain/entities/cart_item.dart';
+import 'gift_wrap.dart';
 import 'payment_method.dart';
 
 enum OrderStatus {
@@ -22,6 +23,8 @@ class OrderRequest {
     required this.paymentMethod,
     required this.deliveryFee,
     this.note,
+    this.giftWrap = false,
+    this.giftMessage,
   });
 
   final List<CartItem> items;
@@ -32,9 +35,12 @@ class OrderRequest {
   final String? note;
   final PaymentMethod paymentMethod;
   final double deliveryFee;
+  final bool giftWrap;
+  final String? giftMessage;
 
   double get subtotal => items.fold(0, (sum, i) => sum + i.total);
-  double get total => subtotal + deliveryFee;
+  double get giftWrapFee => giftWrap ? GiftWrap.fee : 0;
+  double get total => subtotal + deliveryFee + giftWrapFee;
 }
 
 class Order {
