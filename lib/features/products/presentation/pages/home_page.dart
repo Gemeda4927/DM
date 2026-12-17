@@ -11,7 +11,9 @@ import '../../../cart/presentation/widgets/cart_icon_button.dart';
 import '../../../notifications/presentation/widgets/notification_bell.dart';
 import '../../domain/entities/product.dart';
 import '../controllers/products_controller.dart';
-import '../widgets/category_chips.dart';
+import '../widgets/category_circles.dart';
+import '../widgets/flash_deals.dart';
+import '../widgets/perks_strip.dart';
 import '../widgets/product_card.dart';
 import '../widgets/promo_banner.dart';
 import '../widgets/trending_list.dart';
@@ -33,6 +35,8 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
+  void _open(Product p) => context.push(RoutePaths.product(p.id));
+
   void _addToCart(Product product) {
     _cart.add(product);
     ScaffoldMessenger.of(context)
@@ -48,6 +52,58 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       );
+  }
+
+  void _showSortSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Sort products',
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              for (final s in ProductSort.values)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    s.label,
+                    style: TextStyle(
+                      fontWeight: _controller.sort == s
+                          ? FontWeight.w800
+                          : FontWeight.w500,
+                    ),
+                  ),
+                  trailing: Icon(
+                    _controller.sort == s
+                        ? Icons.radio_button_checked_rounded
+                        : Icons.radio_button_off_rounded,
+                    color: _controller.sort == s
+                        ? AppColors.primary
+                        : AppColors.muted,
+                  ),
+                  onTap: () {
+                    _controller.setSort(s);
+                    Navigator.of(context).pop();
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -74,60 +130,64 @@ class _HomePageState extends State<HomePage> {
             final filtering =
                 _controller.category != null || _controller.query.isNotEmpty;
 
+            SliverToBoxAdapter box(Widget child) =>
+                SliverToBoxAdapter(child: child);
+            SliverToBoxAdapter gap(double h) => box(SizedBox(height: h));
+
             return CustomScrollView(
               slivers: [
-                const SliverToBoxAdapter(child: _Header()),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-                    child: TextField(
-                      onChanged: _controller.search,
-                      textInputAction: TextInputAction.search,
-                      decoration: const InputDecoration(
-                        hintText: 'Search wigs, braids, lipstick…',
-                        prefixIcon: Icon(Icons.search_rounded),
-                      ),
-                    ),
+                box(const _Header()),
+                box(
+                  _SearchRow(
+                    onChanged: _controller.search,
+                    onFilter: _showSortSheet,
+                    sortActive: _controller.sort != ProductSort.popular,
                   ),
                 ),
                 if (!filtering) ...[
-                  const SliverToBoxAdapter(child: PromoBanner()),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  const SliverToBoxAdapter(
-                    child: SectionHeader(
-                      'Trending now',
-                      trailing: 'This week in Addis',
-                    ),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 12)),
-                  SliverToBoxAdapter(
-                    child: TrendingList(
-                      products: _controller.trending,
-                      onTap: (p) => context.push(RoutePaths.product(p.id)),
-                    ),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 12)),
+                  box(PromoBanner(onShop: _controller.selectCategory)),
+                  gap(18),
+                  box(const PerksStrip()),
+                  gap(24),
                 ],
-                const SliverToBoxAdapter(child: SectionHeader('Categories')),
-                const SliverToBoxAdapter(child: SizedBox(height: 12)),
-                SliverToBoxAdapter(
-                  child: CategoryChips(
+                box(const SectionHeader('Shop by category')),
+                gap(14),
+                box(
+                  CategoryCircles(
                     selected: _controller.category,
                     onSelected: _controller.selectCategory,
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                SliverToBoxAdapter(
-                  child: SectionHeader(
-                    _controller.category?.label ??
+                if (!filtering) ...[
+                  gap(18),
+                  box(FlashDeals(products: _controller.deals, onTap: _open)),
+                  gap(24),
+                  box(
+                    const SectionHeader(
+                      'Trending now',
+                      trailing: 'This week in Addis',
+                    ),
+                  ),
+                  gap(12),
+                  box(
+                    TrendingList(products: _controller.trending, onTap: _open),
+                  ),
+                ],
+                gap(18),
+                box(
+                  _GridHeader(
+                    title:
+                        _controller.category?.label ??
                         (filtering ? 'Results' : 'All products'),
-                    trailing: '${products.length} items',
+                    count: products.length,
+                    sortLabel: _controller.sort.label,
+                    onSort: _showSortSheet,
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: 14)),
+                gap(14),
                 if (products.isEmpty)
-                  const SliverToBoxAdapter(
-                    child: Padding(
+                  box(
+                    const Padding(
                       padding: EdgeInsets.only(top: 24),
                       child: EmptyState(
                         icon: Icons.search_off_rounded,
@@ -152,7 +212,7 @@ class _HomePageState extends State<HomePage> {
                         final p = products[i];
                         return ProductCard(
                           product: p,
-                          onTap: () => context.push(RoutePaths.product(p.id)),
+                          onTap: () => _open(p),
                           onAdd: () => _addToCart(p),
                         );
                       },
@@ -170,40 +230,81 @@ class _HomePageState extends State<HomePage> {
 class _Header extends StatelessWidget {
   const _Header();
 
+  String get _greeting {
+    final h = DateTime.now().hour;
+    if (h < 12) return 'Good morning';
+    if (h < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
+      padding: const EdgeInsets.fromLTRB(20, 12, 16, 0),
       child: Row(
         children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                colors: [AppColors.primary, Color(0xFFE3A21A)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            padding: const EdgeInsets.all(2.5),
+            child: Container(
+              decoration: const BoxDecoration(
+                color: AppColors.primarySoft,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.face_retouching_natural_rounded,
+                color: AppColors.primary,
+                size: 24,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Text(
+                  'Selam, ${_greeting.toLowerCase()}',
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                const Row(
                   children: [
-                    const Icon(
-                      Icons.location_on_outlined,
+                    Icon(
+                      Icons.location_on_rounded,
                       size: 16,
                       color: AppColors.primary,
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Addis Ababa, Ethiopia',
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: AppColors.muted,
+                    SizedBox(width: 2),
+                    Flexible(
+                      child: Text(
+                        'Bole, Addis Ababa',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
+                    Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 18,
+                      color: AppColors.ink,
+                    ),
                   ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Selam, beautiful',
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                  ),
                 ),
               ],
             ),
@@ -211,6 +312,131 @@ class _Header extends StatelessWidget {
           const NotificationBell(),
           const SizedBox(width: 8),
           const CartIconButton(),
+        ],
+      ),
+    );
+  }
+}
+
+class _SearchRow extends StatelessWidget {
+  const _SearchRow({
+    required this.onChanged,
+    required this.onFilter,
+    required this.sortActive,
+  });
+
+  final ValueChanged<String> onChanged;
+  final VoidCallback onFilter;
+  final bool sortActive;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              onChanged: onChanged,
+              textInputAction: TextInputAction.search,
+              decoration: const InputDecoration(
+                hintText: 'Search wigs, braids, lipstick…',
+                prefixIcon: Icon(Icons.search_rounded),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Material(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(14),
+            elevation: 4,
+            shadowColor: AppColors.primary.withValues(alpha: 0.4),
+            child: InkWell(
+              onTap: onFilter,
+              borderRadius: BorderRadius.circular(14),
+              child: SizedBox(
+                width: 52,
+                height: 52,
+                child: Badge(
+                  isLabelVisible: sortActive,
+                  smallSize: 8,
+                  backgroundColor: AppColors.gold,
+                  alignment: const AlignmentDirectional(0.55, -0.55),
+                  child: const Icon(Icons.tune_rounded, color: Colors.white),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GridHeader extends StatelessWidget {
+  const _GridHeader({
+    required this.title,
+    required this.count,
+    required this.sortLabel,
+    required this.onSort,
+  });
+
+  final String title;
+  final int count;
+  final String sortLabel;
+  final VoidCallback onSort;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  '$count items',
+                  style: const TextStyle(color: AppColors.muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          InkWell(
+            onTap: onSort,
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.swap_vert_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    sortLabel,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -5,6 +5,18 @@ import '../../domain/entities/product.dart';
 import '../../domain/entities/product_category.dart';
 import '../../domain/usecases/get_products.dart';
 
+enum ProductSort {
+  popular('Most popular'),
+  topRated('Top rated'),
+  priceLow('Price: low to high'),
+  priceHigh('Price: high to low'),
+  biggestDiscount('Biggest discount');
+
+  const ProductSort(this.label);
+
+  final String label;
+}
+
 class ProductsController extends ChangeNotifier {
   ProductsController(this._getProducts);
 
@@ -17,10 +29,11 @@ class ProductsController extends ChangeNotifier {
   /// `null` means "All".
   ProductCategory? category;
   String query = '';
+  ProductSort sort = ProductSort.popular;
 
   List<Product> get products {
     final q = query.trim().toLowerCase();
-    return _all.where((p) {
+    final list = _all.where((p) {
       final inCategory = category == null || p.category == category;
       final matches =
           q.isEmpty ||
@@ -28,6 +41,24 @@ class ProductsController extends ChangeNotifier {
           p.brand.toLowerCase().contains(q);
       return inCategory && matches;
     }).toList();
+    switch (sort) {
+      case ProductSort.popular:
+        list.sort((a, b) => b.reviews.compareTo(a.reviews));
+      case ProductSort.priceLow:
+        list.sort((a, b) => a.price.compareTo(b.price));
+      case ProductSort.priceHigh:
+        list.sort((a, b) => b.price.compareTo(a.price));
+      case ProductSort.topRated:
+        list.sort((a, b) => b.rating.compareTo(a.rating));
+      case ProductSort.biggestDiscount:
+        list.sort((a, b) => b.discountPercent.compareTo(a.discountPercent));
+    }
+    return list;
+  }
+
+  void setSort(ProductSort value) {
+    sort = value;
+    notifyListeners();
   }
 
   List<Product> get all => _all;
