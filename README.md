@@ -1,10 +1,16 @@
 <div align="center">
 
-# 📱 DM
+<img src="https://api.iconify.design/logos/flutter.svg" width="90" alt="Flutter logo" />
+
+# DM
 
 **A Flutter mobile app starter built on Clean Architecture**
 
 Networking with **Dio** · Dependency injection with **get_it** · Navigation with **go_router**
+
+<p>
+  <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,apple,github" alt="Tech icons" />
+</p>
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?style=for-the-badge&logo=dart&logoColor=white)
@@ -20,18 +26,20 @@ Networking with **Dio** · Dependency injection with **get_it** · Navigation wi
 
 ---
 
-## ✨ Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%2302569B" width="24" align="top" alt="" /> Features
 
-- 🧱 **Clean Architecture**: each feature is split into `domain`, `data` and `presentation` layers
-- 🌐 **Dio HTTP client**: base URL, timeouts, an auth interceptor and debug logging
-- 💉 **get_it service locator**: all dependencies are registered in one place
-- 🧭 **go_router**: named routes, path parameters and a "page not found" screen
-- ✅ **Typed error handling**: a `Result<T>` (`Ok` / `Err`) with `Failure` classes, no extra packages
-- 🔄 **Example feature**: a posts list and detail screen with loading, error, retry and pull-to-refresh
-- 🌗 **Material 3**: light and dark themes
-- 🧪 **Unit tests** for the presentation logic, using a fake repository
+| | Feature | Details |
+| :---: | --- | --- |
+| <img src="https://api.iconify.design/lucide/layers.svg?color=%2302569B" width="22" alt="" /> | **Clean Architecture** | Each feature is split into `domain`, `data` and `presentation` layers |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%2302569B" width="22" alt="" /> | **Dio HTTP client** | Base URL, timeouts, an auth interceptor and debug logging |
+| <img src="https://api.iconify.design/lucide/syringe.svg?color=%2302569B" width="22" alt="" /> | **get_it** | All dependencies are registered in one place |
+| <img src="https://api.iconify.design/lucide/route.svg?color=%2302569B" width="22" alt="" /> | **go_router** | Named routes, path parameters and a "page not found" screen |
+| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%2302569B" width="22" alt="" /> | **Typed error handling** | A `Result<T>` (`Ok` / `Err`) with `Failure` classes, no extra packages |
+| <img src="https://api.iconify.design/lucide/refresh-cw.svg?color=%2302569B" width="22" alt="" /> | **Example feature** | Posts list and detail screens with loading, error, retry and pull-to-refresh |
+| <img src="https://api.iconify.design/lucide/sun-moon.svg?color=%2302569B" width="22" alt="" /> | **Material 3** | Light and dark themes |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%2302569B" width="22" alt="" /> | **Unit tests** | Tests for the presentation logic, using a fake repository |
 
-## 🏗️ Architecture
+## <img src="https://api.iconify.design/lucide/blocks.svg?color=%2302569B" width="24" align="top" alt="" /> Architecture
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -51,7 +59,7 @@ Networking with **Dio** · Dependency injection with **get_it** · Navigation wi
 
 The **domain** layer is pure Dart and depends on nothing else. The **data** layer turns network errors into `Failure`s, so the UI only ever receives a `Result`.
 
-## 📂 Project structure
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%2302569B" width="24" align="top" alt="" /> Project structure
 
 ```
 lib/
@@ -71,7 +79,7 @@ lib/
 └── main.dart          # entry point: sets up DI, then runApp
 ```
 
-## 🚀 Getting started
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%2302569B" width="24" align="top" alt="" /> Getting started
 
 **Prerequisites:** Flutter SDK 3.50+ and an Android emulator, iOS simulator or physical device.
 
@@ -89,7 +97,7 @@ flutter test
 flutter analyze
 ```
 
-## ⚙️ Configuration
+## <img src="https://api.iconify.design/lucide/settings.svg?color=%2302569B" width="24" align="top" alt="" /> Configuration
 
 Set your API base URL in [`lib/core/network/api_endpoints.dart`](lib/core/network/api_endpoints.dart):
 
@@ -99,7 +107,7 @@ static const String baseUrl = 'https://your-api.com';
 
 To add auth tokens, edit `AuthInterceptor` in [`lib/core/network/dio_client.dart`](lib/core/network/dio_client.dart).
 
-## ➕ Adding a new feature
+## <img src="https://api.iconify.design/lucide/square-plus.svg?color=%2302569B" width="24" align="top" alt="" /> Adding a new feature
 
 1. Copy `lib/features/posts` and rename it.
 2. Define the **entity**, **repository interface** and **use cases** in `domain/`.
@@ -108,7 +116,7 @@ To add auth tokens, edit `AuthInterceptor` in [`lib/core/network/dio_client.dart
 5. Register everything in `core/di/injection.dart`.
 6. Add the routes in `core/router/app_router.dart`.
 
-## 📦 Tech stack
+## <img src="https://api.iconify.design/lucide/package.svg?color=%2302569B" width="24" align="top" alt="" /> Tech stack
 
 | Package | Purpose |
 | --- | --- |
@@ -116,12 +124,12 @@ To add auth tokens, edit `AuthInterceptor` in [`lib/core/network/dio_client.dart
 | [get_it](https://pub.dev/packages/get_it) | Dependency injection / service locator |
 | [go_router](https://pub.dev/packages/go_router) | Declarative routing |
 
-## 🤝 Contributing
+## <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%2302569B" width="24" align="top" alt="" /> Contributing
 
 Contributions are welcome. Fork the repo, create a branch, and open a pull request.
 
 <div align="center">
 
-Made with 💙 and Flutter by [Gemeda4927](https://github.com/Gemeda4927)
+<img src="https://api.iconify.design/logos/flutter.svg" width="20" align="center" alt="" /> Built with Flutter by [Gemeda4927](https://github.com/Gemeda4927)
 
 </div>
