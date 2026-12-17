@@ -37,9 +37,9 @@ class NotificationsController extends ChangeNotifier {
 
   int get unreadCount => items.where((n) => !n.isRead).length;
 
-  List<AppNotification> get _visible => items.where(filter.matches).toList();
-  List<AppNotification> get unread => _visible.where((n) => !n.isRead).toList();
-  List<AppNotification> get earlier => _visible.where((n) => n.isRead).toList();
+  List<AppNotification> get visible => items.where(filter.matches).toList();
+  List<AppNotification> get unread => visible.where((n) => !n.isRead).toList();
+  List<AppNotification> get earlier => visible.where((n) => n.isRead).toList();
 
   int countFor(NotificationFilter f) => items.where(f.matches).length;
 

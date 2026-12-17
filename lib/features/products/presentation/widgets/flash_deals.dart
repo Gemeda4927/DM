@@ -46,7 +46,7 @@ class FlashDeals extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 250,
+          height: 264,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 20),

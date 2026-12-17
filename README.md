@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="https://api.iconify.design/lucide/sparkles.svg?color=%239C2A5B" width="80" alt="DM Beauty" />
 
@@ -6,7 +6,7 @@
 
 **Hair and cosmetics shopping app for Ethiopia, built with Flutter and Clean Architecture**
 
-Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, priced in **Ethiopian Birr (ETB)**
+Wigs Â· Bundles Â· Braids Â· Hair care Â· Makeup Â· Skin care Â· Fragrance, priced in **Ethiopian Birr (ETB)**
 
 <p>
   <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,apple" alt="Tech icons" />
@@ -43,14 +43,14 @@ Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, pric
 | :---: | --- | --- |
 | <img src="https://api.iconify.design/lucide/store.svg?color=%239C2A5B" width="22" alt="" /> | **Shop** | Search, category filters, promo banners and a 2-column product grid |
 | <img src="https://api.iconify.design/lucide/flame.svg?color=%239C2A5B" width="22" alt="" /> | **Trending now** | The six most popular products, ranked by reviews and rating |
-| <img src="https://api.iconify.design/lucide/image.svg?color=%239C2A5B" width="22" alt="" /> | **Product details** | Swipeable photo gallery (3–5 photos) with thumbnails and pinch-to-zoom, rating, ETB price with discount, stock status, quantity and highlights |
+| <img src="https://api.iconify.design/lucide/image.svg?color=%239C2A5B" width="22" alt="" /> | **Product details** | Swipeable photo gallery (3â€“5 photos) with thumbnails and pinch-to-zoom, rating, ETB price with discount, stock status, quantity and highlights |
 | <img src="https://api.iconify.design/lucide/heart.svg?color=%239C2A5B" width="22" alt="" /> | **Saved** | Heart any product to save it; saved items stay on the device after restarts |
 | <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%239C2A5B" width="22" alt="" /> | **Cart** | Quantity changes, a free-delivery progress bar and a live total |
-| <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%239C2A5B" width="22" alt="" /> | **Checkout** | Name, Ethiopian phone number check (09… / 07…), city, address and rider note |
+| <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%239C2A5B" width="22" alt="" /> | **Checkout** | Name, Ethiopian phone number check (09â€¦ / 07â€¦), city, address and rider note |
 | <img src="https://api.iconify.design/lucide/wallet.svg?color=%239C2A5B" width="22" alt="" /> | **Payment options** | Cash on delivery, telebirr or CBE Birr |
 | <img src="https://api.iconify.design/lucide/gift.svg?color=%239C2A5B" width="22" alt="" /> | **Gift wrapping** | Optional wrap with a ribbon and card for ETB 150, plus a gift message of up to 120 characters |
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%239C2A5B" width="22" alt="" /> | **Delivery** | ETB 150 in Addis Ababa, ETB 350 to other cities, free over ETB 10,000 |
-| <img src="https://api.iconify.design/lucide/bell.svg?color=%239C2A5B" width="22" alt="" /> | **Notifications** | Photo cards for deals, price drops and new arrivals, filter chips, New/Earlier sections, swipe to delete with undo, and an unread badge |
+| <img src="https://api.iconify.design/lucide/bell.svg?color=%239C2A5B" width="22" alt="" /> | **Notifications** | Clean list grouped by Today, Yesterday and Earlier, with tabs, product thumbnails, price-drop alerts, swipe to delete with undo, and an unread badge |
 | <img src="https://api.iconify.design/lucide/receipt.svg?color=%239C2A5B" width="22" alt="" /> | **Orders** | Order history with status, items and totals |
 
 **Cities:** Addis Ababa, Adama, Bahir Dar, Dire Dawa, Gondar, Hawassa, Jimma, Mekelle, Dessie, Harar.
@@ -58,19 +58,19 @@ Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, pric
 ## <img src="https://api.iconify.design/lucide/blocks.svg?color=%239C2A5B" width="24" align="top" alt="" /> Architecture
 
 ```
-┌──────────────────────────────────────────────┐
-│  Presentation   pages · widgets · controllers │
-└───────────────────────┬──────────────────────┘
-                        │ calls
-┌───────────────────────▼──────────────────────┐
-│  Domain         entities · use cases ·        │
-│                 repository interfaces         │
-└───────────────────────▲──────────────────────┘
-                        │ implements
-┌───────────────────────┴──────────────────────┐
-│  Data           models · data sources ·       │
-│                 repository implementations    │
-└──────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Presentation   pages Â· widgets Â· controllers â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                        â”‚ calls
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Domain         entities Â· use cases Â·        â”‚
+â”‚                 repository interfaces         â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–²â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                        â”‚ implements
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Data           models Â· data sources Â·       â”‚
+â”‚                 repository implementations    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 - **get_it** registers every layer in `core/di/injection.dart`.
@@ -81,21 +81,21 @@ Wigs · Bundles · Braids · Hair care · Makeup · Skin care · Fragrance, pric
 
 ```
 lib/
-├── core/
-│   ├── di/            # get_it setup
-│   ├── error/         # exceptions & failures
-│   ├── network/       # Dio client & endpoints
-│   ├── result/        # Result<T>: Ok / Err
-│   ├── router/        # GoRouter, bottom-nav shell, paths
-│   ├── theme/         # white Material 3 theme & colors
-│   ├── utils/         # ETB currency formatting
-│   └── widgets/       # shared UI pieces
-├── features/
-│   ├── products/      # catalog, home, trending, details
-│   ├── favorites/     # saved products (shared_preferences)
-│   ├── cart/          # cart state & page
-│   ├── orders/        # checkout, delivery, payment, history
-│   └── notifications/ # in-app notifications
+â”œâ”€â”€ core/
+â”‚   â”œâ”€â”€ di/            # get_it setup
+â”‚   â”œâ”€â”€ error/         # exceptions & failures
+â”‚   â”œâ”€â”€ network/       # Dio client & endpoints
+â”‚   â”œâ”€â”€ result/        # Result<T>: Ok / Err
+â”‚   â”œâ”€â”€ router/        # GoRouter, bottom-nav shell, paths
+â”‚   â”œâ”€â”€ theme/         # white Material 3 theme & colors
+â”‚   â”œâ”€â”€ utils/         # ETB currency formatting
+â”‚   â””â”€â”€ widgets/       # shared UI pieces
+â”œâ”€â”€ features/
+â”‚   â”œâ”€â”€ products/      # catalog, home, trending, details
+â”‚   â”œâ”€â”€ favorites/     # saved products (shared_preferences)
+â”‚   â”œâ”€â”€ cart/          # cart state & page
+â”‚   â”œâ”€â”€ orders/        # checkout, delivery, payment, history
+â”‚   â””â”€â”€ notifications/ # in-app notifications
 assets/data/products.json   # product catalog (22 items, ETB prices)
 ```
 
