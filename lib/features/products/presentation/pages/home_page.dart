@@ -6,6 +6,8 @@ import '../../../../core/router/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/section_header.dart';
+import '../../../auth/presentation/controllers/auth_controller.dart';
+import '../../../auth/presentation/widgets/account_button.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../../../cart/presentation/widgets/cart_icon_button.dart';
 import '../../../notifications/presentation/widgets/notification_bell.dart';
@@ -239,41 +241,22 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final name = sl<AuthController>().user?.firstName;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 16, 0),
       child: Row(
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [AppColors.primary, Color(0xFFE3A21A)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            padding: const EdgeInsets.all(2.5),
-            child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.primarySoft,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.face_retouching_natural_rounded,
-                color: AppColors.primary,
-                size: 24,
-              ),
-            ),
-          ),
+          const AccountButton(),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Selam, ${_greeting.toLowerCase()}',
+                  'Selam${name == null ? '' : ' $name'}, '
+                  '${_greeting.toLowerCase()}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.muted,
                     fontSize: 12.5,

@@ -9,6 +9,7 @@ import '../../../../core/utils/currency.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/summary_row.dart';
+import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../../../notifications/presentation/controllers/notifications_controller.dart';
 import '../../domain/entities/delivery.dart';
@@ -27,8 +28,8 @@ class CheckoutPage extends StatefulWidget {
 
 class _CheckoutPageState extends State<CheckoutPage> {
   final _formKey = GlobalKey<FormState>();
-  final _name = TextEditingController();
-  final _phone = TextEditingController();
+  final _name = TextEditingController(text: sl<AuthController>().user?.name);
+  final _phone = TextEditingController(text: sl<AuthController>().user?.phone);
   final _address = TextEditingController();
   final _note = TextEditingController();
   final _giftMessage = TextEditingController();
