@@ -3,31 +3,31 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
-import '../datasources/product_local_data_source.dart';
+import '../datasources/product_remote_data_source.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
-  const ProductRepositoryImpl(this._local);
+  const ProductRepositoryImpl(this._remote);
 
-  final ProductLocalDataSource _local;
-
-  @override
-  Future<Result<List<Product>>> getProducts() async {
-    try {
-      return Ok(await _local.getProducts());
-    } on ServerException catch (e) {
-      return Err(ServerFailure(e.message));
-    }
-  }
+  final ProductRemoteDataSource _remote;
 
   @override
-  Future<Result<Product>> getProduct(int id) async {
+  Future<Result<List<Product>>> getProducts() => _guard(_remote.getProducts);
+
+  @override
+  Future<Result<Product>> getProduct(int id) =>
+      _guard(() => _remote.getProduct(id));
+
+  Future<Result<T>> _guard<T>(Future<T> Function() call) async {
     try {
-      final all = await _local.getProducts();
-      final match = all.where((p) => p.id == id);
-      if (match.isEmpty) return const Err(ServerFailure('Product not found'));
-      return Ok(match.first);
+      return Ok(await call());
+    } on NetworkException {
+      return const Err(
+        NetworkFailure("Can't reach the shop. Check your connection."),
+      );
     } on ServerException catch (e) {
-      return Err(ServerFailure(e.message));
+      return Err(ServerFailure(e.message, statusCode: e.statusCode));
+    } catch (e) {
+      return Err(UnexpectedFailure('Could not load products: $e'));
     }
   }
 }

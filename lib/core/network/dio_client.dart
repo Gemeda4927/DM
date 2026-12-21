@@ -49,7 +49,9 @@ Exception mapDioException(DioException e) {
       return const NetworkException();
     case DioExceptionType.badResponse:
       return ServerException(
-        e.response?.statusMessage ?? 'Server error',
+        _serverMessage(e.response?.data) ??
+            e.response?.statusMessage ??
+            'Server error',
         statusCode: e.response?.statusCode,
       );
     case DioExceptionType.cancel:
@@ -57,4 +59,13 @@ Exception mapDioException(DioException e) {
     case DioExceptionType.unknown:
       return ServerException(e.message ?? 'Unknown error');
   }
+}
+
+/// Reads the `message` of a NestJS error body, which is a string or a list.
+String? _serverMessage(Object? body) {
+  if (body is! Map) return null;
+  final message = body['message'];
+  if (message is String) return message;
+  if (message is List && message.isNotEmpty) return message.first.toString();
+  return null;
 }

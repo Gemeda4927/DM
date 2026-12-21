@@ -1,32 +1,19 @@
-import 'dart:math';
-
 import '../../domain/entities/order.dart';
 
-/// Stores orders in memory for now.
+/// Keeps the orders placed in this session, newest first.
 ///
-/// Replace with a remote data source that POSTs to your API with Dio
-/// (e.g. `POST /orders`) when the backend is ready.
+/// The API cannot list orders until customers sign in, so the order history
+/// lives on the device for now.
 abstract interface class OrderLocalDataSource {
-  Future<Order> save(OrderRequest request);
+  Future<void> save(Order order);
   Future<List<Order>> getAll();
 }
 
 class OrderLocalDataSourceImpl implements OrderLocalDataSource {
   final List<Order> _orders = [];
-  final Random _random = Random();
 
   @override
-  Future<Order> save(OrderRequest request) async {
-    // Simulate a network round trip.
-    await Future<void>.delayed(const Duration(milliseconds: 900));
-    final order = Order(
-      id: 'DM-${100000 + _random.nextInt(900000)}',
-      request: request,
-      createdAt: DateTime.now(),
-    );
-    _orders.insert(0, order);
-    return order;
-  }
+  Future<void> save(Order order) async => _orders.insert(0, order);
 
   @override
   Future<List<Order>> getAll() async => List.unmodifiable(_orders);
