@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -198,7 +197,8 @@ class AuthErrorBox extends StatelessWidget {
   }
 }
 
-/// Test details for the mock login. Hidden in release builds.
+/// Test details for the demo login. Shown in every build while the app uses
+/// AuthMockDataSource, so testers can sign in. Remove with the real login.
 class DemoHint extends StatelessWidget {
   const DemoHint(this.text, {super.key});
 
@@ -206,7 +206,6 @@ class DemoHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!kDebugMode) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Text(

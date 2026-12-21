@@ -1,4 +1,4 @@
-package com.example.dm
+package com.dmbeauty.app
 
 import io.flutter.embedding.android.FlutterActivity
 
