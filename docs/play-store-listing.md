@@ -68,8 +68,8 @@ Questions or feedback? Email us at gemedatam@gmail.com.
 
 | Asset | Size | Source |
 | :-- | :-- | :-- |
-| App icon | 512 × 512 PNG | Export from the launcher icon artwork |
-| Feature graphic | 1024 × 500 PNG/JPG | Still needed: logo and name on the plum (#9C2A5B) or white background |
+| App icon | 512 × 512 PNG | `docs/play-store/app-icon-512.png` |
+| Feature graphic | 1024 × 500 PNG | `docs/play-store/feature-graphic-1024x500.png` |
 | Phone screenshots | 2 to 8 images | `docs/screenshots/`. Suggested order: 05 shop, 07 product, 09 cart, 10 checkout, 08 saved, 13 notifications, 01 login |
 
 ## App content answers
