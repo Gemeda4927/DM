@@ -45,7 +45,7 @@ class _SignUpPageState extends State<SignUpPage> {
     return PopScope(
       onPopInvokedWithResult: (_, _) => _auth.clearError(),
       child: Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(backgroundColor: Colors.transparent),
         body: SafeArea(
           child: ListenableBuilder(
             listenable: _auth,
@@ -53,52 +53,59 @@ class _SignUpPageState extends State<SignUpPage> {
               key: _formKey,
               child: AutofillGroup(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
                   children: [
-                    const AuthHeader(
-                      icon: Icons.person_add_alt_1_rounded,
-                      title: 'Create your account',
-                      subtitle: 'It takes less than a minute.',
-                    ),
-                    const SizedBox(height: 28),
-                    TextFormField(
-                      controller: _name,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.name],
-                      validator: Validators.name,
-                      decoration: const InputDecoration(
-                        hintText: 'Full name',
-                        prefixIcon: Icon(Icons.badge_outlined),
+                    AuthEntrance(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const AuthHeader(
+                            icon: Icons.person_add_alt_1_rounded,
+                            title: 'Create your account',
+                            subtitle: 'It takes less than a minute.',
+                          ),
+                          const SizedBox(height: 28),
+                          TextFormField(
+                            controller: _name,
+                            textCapitalization: TextCapitalization.words,
+                            textInputAction: TextInputAction.next,
+                            autofillHints: const [AutofillHints.name],
+                            validator: Validators.name,
+                            decoration: const InputDecoration(
+                              hintText: 'Full name',
+                              prefixIcon: Icon(Icons.badge_outlined),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          TextFormField(
+                            controller: _email,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            autocorrect: false,
+                            autofillHints: const [AutofillHints.email],
+                            validator: Validators.email,
+                            decoration: const InputDecoration(
+                              hintText: 'Email address',
+                              prefixIcon: Icon(Icons.mail_outline_rounded),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          PasswordField(
+                            controller: _password,
+                            hint: 'Password (8 characters or more)',
+                            validator: Validators.newPassword,
+                            autofillHint: AutofillHints.newPassword,
+                            onSubmitted: _submit,
+                          ),
+                          const SizedBox(height: 20),
+                          AuthErrorBox(_auth.error),
+                          AuthSubmitButton(
+                            label: 'Create account',
+                            busy: _auth.isBusy,
+                            onPressed: _submit,
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autocorrect: false,
-                      autofillHints: const [AutofillHints.email],
-                      validator: Validators.email,
-                      decoration: const InputDecoration(
-                        hintText: 'Email address',
-                        prefixIcon: Icon(Icons.mail_outline_rounded),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    PasswordField(
-                      controller: _password,
-                      hint: 'Password (8 characters or more)',
-                      validator: Validators.newPassword,
-                      autofillHint: AutofillHints.newPassword,
-                      onSubmitted: _submit,
-                    ),
-                    const SizedBox(height: 20),
-                    AuthErrorBox(_auth.error),
-                    AuthSubmitButton(
-                      label: 'Create account',
-                      busy: _auth.isBusy,
-                      onPressed: _submit,
                     ),
                   ],
                 ),

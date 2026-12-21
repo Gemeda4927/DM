@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-/// Logo, title and subtitle at the top of each login page.
+/// Centered icon, title and subtitle at the top of the sign-up and
+/// verify-code pages, in the same simple style as the login page.
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
     super.key,
@@ -19,37 +20,58 @@ class AuthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 60,
-          height: 60,
+          width: 64,
+          height: 64,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [AppColors.primary, Color(0xFFC94F86)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(18),
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(20),
           ),
-          child: Icon(icon, color: Colors.white, size: 30),
+          child: Icon(icon, color: AppColors.primary, size: 32),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 28),
         Text(
           title,
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w800),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
         ),
         const SizedBox(height: 6),
         Text(
           subtitle,
+          textAlign: TextAlign.center,
           style: const TextStyle(
             color: AppColors.muted,
-            fontSize: 14,
-            height: 1.45,
+            fontSize: 15,
+            height: 1.4,
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Fades and lifts a page's content into place when it opens.
+class AuthEntrance extends StatelessWidget {
+  const AuthEntrance({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      curve: Curves.easeOutCubic,
+      child: child,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 40 * (1 - t)),
+          child: child,
+        ),
+      ),
     );
   }
 }

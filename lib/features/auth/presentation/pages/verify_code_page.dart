@@ -72,60 +72,72 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
     return PopScope(
       onPopInvokedWithResult: (_, _) => _auth.clearError(),
       child: Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(backgroundColor: Colors.transparent),
         body: SafeArea(
           child: ListenableBuilder(
             listenable: _auth,
             builder: (context, _) => ListView(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               children: [
-                AuthHeader(
-                  icon: Icons.sms_outlined,
-                  title: 'Enter the code',
-                  subtitle: 'We sent a $_codeLength digit code to $_phone.',
-                ),
-                const SizedBox(height: 28),
-                TextField(
-                  controller: _code,
-                  autofocus: true,
-                  readOnly: _auth.isBusy,
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  maxLength: _codeLength,
-                  autofillHints: const [AutofillHints.oneTimeCode],
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 12,
+                AuthEntrance(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AuthHeader(
+                        icon: Icons.sms_outlined,
+                        title: 'Enter the code',
+                        subtitle:
+                            'We sent a $_codeLength digit code to $_phone.',
+                      ),
+                      const SizedBox(height: 28),
+                      TextField(
+                        controller: _code,
+                        autofocus: true,
+                        readOnly: _auth.isBusy,
+                        keyboardType: TextInputType.number,
+                        textAlign: TextAlign.center,
+                        maxLength: _codeLength,
+                        autofillHints: const [AutofillHints.oneTimeCode],
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 12,
+                        ),
+                        decoration: const InputDecoration(
+                          hintText: '······',
+                          counterText: '',
+                        ),
+                        onChanged: (value) {
+                          if (value.length == _codeLength) _submit();
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      AuthErrorBox(_auth.error),
+                      AuthSubmitButton(
+                        label: 'Confirm',
+                        busy: _auth.isBusy,
+                        onPressed: _submit,
+                      ),
+                      const SizedBox(height: 10),
+                      TextButton(
+                        onPressed: _secondsLeft > 0 || _auth.isBusy
+                            ? null
+                            : _resend,
+                        child: Text(
+                          _secondsLeft > 0
+                              ? 'Resend code in ${_secondsLeft}s'
+                              : 'Resend code',
+                        ),
+                      ),
+                      const DemoHint(
+                        'No SMS is sent yet. Demo code: '
+                        '${AuthMockDataSource.demoCode}',
+                      ),
+                    ],
                   ),
-                  decoration: const InputDecoration(
-                    hintText: '······',
-                    counterText: '',
-                  ),
-                  onChanged: (value) {
-                    if (value.length == _codeLength) _submit();
-                  },
-                ),
-                const SizedBox(height: 20),
-                AuthErrorBox(_auth.error),
-                AuthSubmitButton(
-                  label: 'Confirm',
-                  busy: _auth.isBusy,
-                  onPressed: _submit,
-                ),
-                const SizedBox(height: 10),
-                TextButton(
-                  onPressed: _secondsLeft > 0 || _auth.isBusy ? null : _resend,
-                  child: Text(
-                    _secondsLeft > 0
-                        ? 'Resend code in ${_secondsLeft}s'
-                        : 'Resend code',
-                  ),
-                ),
-                const DemoHint(
-                  'No SMS is sent yet. Demo code: '
-                  '${AuthMockDataSource.demoCode}',
                 ),
               ],
             ),

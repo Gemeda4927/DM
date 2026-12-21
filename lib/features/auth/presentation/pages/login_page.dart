@@ -71,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
                   children: [
-                    _EntranceAnimation(
+                    AuthEntrance(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -209,30 +209,6 @@ class _LoginPageState extends State<LoginPage> {
           onSubmitted: _submit,
         ),
       ],
-    );
-  }
-}
-
-/// Fades and lifts the form sheet into place when the page opens.
-class _EntranceAnimation extends StatelessWidget {
-  const _EntranceAnimation({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 520),
-      curve: Curves.easeOutCubic,
-      child: child,
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 40 * (1 - t)),
-          child: child,
-        ),
-      ),
     );
   }
 }
